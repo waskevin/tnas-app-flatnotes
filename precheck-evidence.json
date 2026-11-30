@@ -2,6 +2,8 @@
   "name": "Flatnotes",
   "app_id": "flatnotes",
   "architectures": ["amd64", "arm64"],
+  "evidence": "runtime_evidence_captured",
+  "screenshot_path": "precheck-screenshots/flatnotes/x86_64/recheck.png",
   "x86_64_runtime": {
     "status": "http_ok",
     "screenshot": "precheck-screenshots/flatnotes/x86_64/recheck.png"
