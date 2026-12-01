@@ -1,5 +1,13 @@
 version: "3.8"
 services:
+  permissions-init:
+    image: busybox:1.36
+    user: "0:0"
+    restart: "no"
+    command: ["sh", "-c", "chown -R 1000:1000 /data"]
+    volumes:
+      - /data:/data
+
   flatnotes:
     image: dullage/flatnotes:v5.5.5
     restart: unless-stopped
@@ -12,12 +20,17 @@ services:
       - TZ=Asia/Shanghai
       - FLATNOTES_AUTH_TYPE=password
       - FLATNOTES_USERNAME=admin
+      - FLATNOTES_PASSWORD=${FLATNOTES_PASSWORD:?set-a-secure-password-in-.env}
+      - FLATNOTES_SECRET_KEY=${FLATNOTES_SECRET_KEY:?set-a-secure-secret-key-in-.env}
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
+    depends_on:
+      permissions-init:
+        condition: service_completed_successfully
 x-app-meta:
   web:
     port: 10003
